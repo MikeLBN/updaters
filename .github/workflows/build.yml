@@ -1,0 +1,37 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build (Windows' own csc.exe, .NET Framework 4.8)
+        shell: cmd
+        run: build.bat
+
+      - name: Package
+        shell: pwsh
+        run: |
+          Get-ChildItem dist -Filter *.exe | ForEach-Object {
+            Compress-Archive -Path $_.FullName -DestinationPath ("dist/" + ($_.BaseName -replace ' ', '-') + ".zip") -Force
+          }
+          Compress-Archive -Path dist/*.exe -DestinationPath dist/All-Updaters.zip -Force
+
+      - name: Publish this build as a new release (older releases are kept)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "v1.0.${{ github.run_number }}"
+          gh release create $tag (Get-ChildItem dist/*.zip).FullName --target $env:GITHUB_SHA --latest `
+            --title "Updaters 1.0.${{ github.run_number }}" `
+            --notes "Built from $($env:GITHUB_SHA.Substring(0,7)) on $(Get-Date -Format 'yyyy-MM-dd')."

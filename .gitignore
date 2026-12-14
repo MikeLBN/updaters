@@ -1,0 +1,5 @@
+dist/
+*.exe
+*.log
+*.txt
+!README.md
