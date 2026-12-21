@@ -35,3 +35,7 @@ It is not an official product of Anthropic or of any company whose products it w
 
 - .NET Framework 4.8 (part of Windows). No other libraries
 - It downloads, but does not include: [MPC-HC](https://github.com/clsid2/mpc-hc), [ungoogled-chromium](https://github.com/ungoogled-software/ungoogled-chromium-windows), [FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds) and [Deno](https://github.com/denoland/deno), each under its own license
+
+## License
+
+[MIT](LICENSE)
