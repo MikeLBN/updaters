@@ -22,3 +22,16 @@ Exit codes: 0 up to date / updated, 1 error, 2 skipped because the app was runni
 
 GitHub Actions builds on every push to `main` and publishes a new release with each updater zipped (older releases are kept).
 To build locally, double-click `build.bat`; the exes land in `dist\`.
+
+## Disclaimer
+
+**Made by Claude, Anthropic's AI model, directed by MikeLBN.** MikeLBN decided what it should do and steered the changes; Claude wrote the code.
+
+It is provided "as is", without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose and noninfringement. In no event shall MikeLBN, or anyone else involved in making it, be liable for any claim, damages, loss of data or other liability arising from the software or from using it. You use it at your own risk, so keep backups of anything that matters.
+
+It is not an official product of Anthropic or of any company whose products it works with. Names and trademarks belong to their owners.
+
+## Dependencies
+
+- .NET Framework 4.8 (part of Windows). No other libraries
+- It downloads, but does not include: [MPC-HC](https://github.com/clsid2/mpc-hc), [ungoogled-chromium](https://github.com/ungoogled-software/ungoogled-chromium-windows), [FFmpeg-Builds](https://github.com/FFmpeg-Builds/FFmpeg-Builds) and [Deno](https://github.com/denoland/deno), each under its own license
